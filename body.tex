@@ -15,7 +15,7 @@
 Усі рисунки вирівнюються по центру сторінки та супроводжуються підписом виду «Рисунок~X.Y~--~Назва рисунка». Для вставки графіки використовується макрос \texttt{\textbackslash paddedimage[опції]\{файл\}}, який додає нормативний вертикальний відступ і передає всі опції в \texttt{\textbackslash includegraphics}.
 
 Основні параметри керування розмірами зображення:
-\begin{dashlist}[beginpenalty=10000]
+\begin{dashlist}
     \item \texttt{width=<значення>} -- задає ширину (наприклад, \texttt{0.75\textbackslash textwidth} або \texttt{10cm}); висота обчислюється автоматично зі збереженням пропорцій.
     \item \texttt{height=<значення>} -- задає висоту (наприклад, \texttt{4cm} або \texttt{0.25\textbackslash textheight}); ширина підбирається пропорційно.
     \item \texttt{scale=<коефіцієнт>} -- масштабує зображення відносно його початкового розміру (наприклад, \texttt{scale=0.5}).
@@ -62,7 +62,7 @@
 \label{subsec:subfigures}
 
 Коли кілька зображень логічно пов'язані (наприклад, порівняння «до/після» або різні стани інтерфейсу), їх об'єднують в одному блоці \texttt{figure} за допомогою середовища \texttt{subfigure} із пакета \texttt{subcaption}:
-\begin{dashlist}[beginpenalty=10000]
+\begin{dashlist}
     \item Ширина кожного \texttt{subfigure} задається часткою від \texttt{\textbackslash linewidth}; сума ширин в одному рядку має бути меншою за \texttt{1.0\textbackslash linewidth} (наприклад, дві по \texttt{0.45\textbackslash linewidth} або три по \texttt{0.30\textbackslash linewidth}), інакше останній блок перенесеться нижче.
     \item Опція вирівнювання \texttt{[b]} (bottom), \texttt{[t]} (top) або \texttt{[c]} (center) визначає, по якому краю вирівнювати підрисунки різної висоти.
     \item Між блоками ставлять \texttt{\textbackslash hfill} (розносить підрисунки по краях рядка) або \texttt{\textbackslash hspace\{1em\}} (фіксований проміжок).
@@ -124,7 +124,7 @@
 Опція в квадратних дужках біля \texttt{\textbackslash begin\{figure\}[...]} керує розміщенням блоку на сторінці: \texttt{[htbp]} дозволяє LaTeX підібрати оптимальне місце без великих порожніх проміжків, тоді як \texttt{[H]} (із пакета \texttt{float}) фіксує рисунок суворо в точці оголошення в коді.
 
 У звітах згідно з ДСТУ допускається кілька варіантів посилань на ілюстрації в тексті:
-\begin{dashlist}[beginpenalty=10000]
+\begin{dashlist}
     \item Пряме посилання через команду \texttt{\textbackslash ref}: «як наведено на рис.~\ref{fig:arch-wide}».
     \item Автоматичне посилання через \texttt{cleveref}: «згідно з \cref{fig:cat-keepaspect}».
     \item Посилання на початку речення з великої літери (\texttt{\textbackslash Cref}): «\Cref{fig:arch-wide} демонструє масштабування за шириною».
@@ -206,6 +206,95 @@ def quick_sort(arr: list) -> list:
 \label{subsubsec:table-analysis}
 
 Аналіз даних, наведених у табл.~\ref{tab:benchmarks}, свідчить про те, що Метод Б забезпечує перевагу у швидкодії на великих обсягах вибірки ($N \ge 10^5$), проте Метод А демонструє стабільність порядку елементів та вищу стійкість до фрагментації пам'яті.
+
+\subsection{Таблиці з автоматичною шириною колонок (tabularray)}
+\label{subsec:tabularray}
+
+Щоб не обчислювати ширину колонок вручну, у шаблоні підключено пакет \texttt{tabularray} (середовище \texttt{longtblr}). Воно автоматично підтримує багатосторінковий перенос із повторенням шапки (\texttt{rowhead}) та українським підписом «Продовження таблиці» за ДСТУ~3008:2015.
+
+Основні параметри середовища \texttt{longtblr}:
+\begin{dashlist}
+    \item \texttt{caption} і \texttt{label} (у \texttt{[...]}) -- назва таблиці та мітка для посилань (\texttt{\textbackslash ref} / \texttt{\textbackslash cref}).
+    \item \texttt{colspec} -- перелік типів колонок (\texttt{c}, \texttt{l}, \texttt{r}, \texttt{Q[...]} та \texttt{X[...]}).
+    \item \texttt{hlines, vlines} -- автоматично малюють усі горизонтальні й вертикальні межі (писати \texttt{\textbackslash hline} після кожного рядка не потрібно).
+    \item \texttt{rowhead = N} -- кількість перших рядків, які є шапкою і дублюються при переносі на нову сторінку.
+    \item \texttt{row\{1\} = \{font=\textbackslash bfseries, c\}} -- стиль для рядка шапки (без \texttt{\textbackslash textbf} у кожній клітинці).
+\end{dashlist}
+
+\subsubsection{Вирівнювання в колонках \texttt{X[...]}}
+\label{subsubsec:tblr-align}
+
+Колонка \texttt{X} забирає весь вільний простір до ширини сторінки. У квадратних дужках можна комбінувати горизонтальне та вертикальне вирівнювання:
+\begin{dashlist}
+    \item Горизонтальне: \texttt{l} (ліворуч), \texttt{c} (по центру), \texttt{r} (праворуч), \texttt{j} (по ширині).
+    \item Вертикальне: \texttt{t} (по верхньому краю), \texttt{m} (по вертикальному центру), \texttt{b} (по нижньому краю).
+\end{dashlist}
+
+Наприклад, \texttt{X[l,m]} вирівнює текст ліворуч і центрує його по вертикалі відносно сусідніх клітинок (табл.~\ref{tab:comparison}).
+
+\begin{longtblr}[
+    caption = {Фактори впливу},
+    label = {tab:comparison},
+]{
+    colspec = {Q[c,m] X[l,m]},
+    hlines, vlines,
+    rowhead = 1,
+    row{1} = {font=\bfseries, c, m},
+}
+    Фактор впливу & Опис \\
+    $x_{1}$ & Розмір пулу носіїв для віртуальних потоків \\
+    $x_{2}$ & Версія JDK та інтерфейс нативних викликів (JNI / FFM) \\
+    $x_{3}$ & Кількість воркерів (одночасних віртуальних потоків із нативними викликами) \\
+    $x_{4}$ & Наявність зворотного виклику Java-коду з I/O всередині нативної функції \\
+    $x_{5}$ & Тривалість нативного блокування \\
+\end{longtblr}
+
+\subsubsection{Пропорції, відсотки та фіксована ширина колонок}
+\label{subsubsec:tblr-ratios}
+
+Якщо в таблиці кілька колонок \texttt{X}, їхню відносну ширину задають числовим коефіцієнтом (вагою) першим параметром у дужках:
+\begin{dashlist}
+    \item \textbf{Пропорції}: \texttt{X[1]} і \texttt{X[3]} поділять вільний простір як 1:3 (тобто 25\% і 75\%).
+    \item \textbf{Відсотки}: зручно задавати ваги так, щоб їхня сума дорівнювала 100 -- наприклад, \texttt{X[20,l]}, \texttt{X[60,l]}, \texttt{X[20,c]} (відповідно 20\%, 60\% і 20\% від доступної ширини).
+    \item \textbf{Фіксована ширина}: для колонки конкретного розміру використовують \texttt{Q[wd=2.5cm, c]} або частку від ширини тексту \texttt{Q[wd=0.2\textbackslash textwidth, l]}.
+\end{dashlist}
+
+У табл.~\ref{tab:tblr-ratios} перша колонка має фіксовану ширину \texttt{1.2cm}, а решта три ділять залишковий простір у пропорції 20\% / 60\% / 20\% (\texttt{X[20,l,m]}, \texttt{X[60,l,m]}, \texttt{X[20,c,m]}).
+
+\begin{longtblr}[
+    caption = {Розподіл ширини колонок за відсотками (20\% / 60\% / 20\%)},
+    label = {tab:tblr-ratios},
+]{
+    colspec = {Q[wd=1.2cm,c,m] X[20,l,m] X[60,l,m] X[20,c,m]},
+    hlines, vlines,
+    rowhead = 1,
+    row{1} = {font=\bfseries, c, m},
+}
+    № & Модуль & Призначення та деталі реалізації & Статус \\
+    1 & Парсер & Розбір вхідних конфігураційних файлів і валідація схеми даних перед запуском & Готово \\
+    2 & Планувальник & Розподіл задач між пулом робочих потоків із урахуванням пріоритетів & В роботі \\
+    3 & Звітність & Генерація підсумкової статистики та експорт результатів у PDF & Заплановано \\
+\end{longtblr}
+
+\subsubsection{Об'єднання клітинок та багаторядкові шапки}
+\label{subsubsec:tblr-merge}
+
+Для складних шапок і групування даних у \texttt{tabularray} використовують команду \texttt{\textbackslash SetCell[c=K]\{c\}} (об'єднання \texttt{K} колонок по горизонталі) та \texttt{\textbackslash SetCell[r=M]\{c,m\}} (об'єднання \texttt{M} рядків по вертикалі), як показано в табл.~\ref{tab:tblr-merge}. Якщо шапка займає два рядки, вказують \texttt{rowhead = 2}.
+
+\begin{longtblr}[
+    caption = {Приклад багаторядкової шапки з об'єднанням клітинок},
+    label = {tab:tblr-merge},
+]{
+    colspec = {X[2,l,m] X[1,c,m] X[1,c,m] X[1,c,m]},
+    hlines, vlines,
+    rowhead = 2,
+    row{1,2} = {font=\bfseries, c, m},
+}
+    \SetCell[r=2]{c,m} Алгоритм & \SetCell[c=2]{c} Час виконання, мс & & \SetCell[r=2]{c,m} Пам'ять, МБ \\
+    & Середній & Піковий & \\
+    Швидке сортування & 12.4 & 48.0 & 16.0 \\
+    Сортування злиттям & 15.1 & 18.2 & 32.0 \\
+\end{longtblr}
 
 \section{Посилання на джерела та порядок їх сортування}
 \label{sec:bibliography-usage}

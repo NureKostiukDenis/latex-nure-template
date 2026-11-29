@@ -313,6 +313,21 @@ aboveskip=0pt
 	\endgroup
 }
 
+% Таблиці з автошириною колонок (tabularray / longtblr) за ДСТУ 3008:2015
+\RequirePackage{tabularray}
+\DefTblrTemplate{contfoot-text}{default}{}
+\DefTblrTemplate{conthead-text}{default}{}
+\DefTblrTemplate{caption-tag}{default}{Таблиця~\thetable}
+\DefTblrTemplate{caption-sep}{default}{~--~}
+\DefTblrTemplate{caption}{default}{%
+    \raggedright\UseTblrTemplate{caption-tag}{default}%
+    \UseTblrTemplate{caption-sep}{default}%
+    \UseTblrTemplate{caption-text}{default}\par%
+}
+\DefTblrTemplate{capcont}{default}{%
+    \raggedright Продовження таблиці~\thetable\par%
+}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage{xkeyval}
 \RequirePackage{ifthen}
