@@ -153,8 +153,16 @@ def quick_sort(arr: list) -> list:
 \usepackage[notes,backend=biber]{biblatex-chicago}
 \end{lstlisting}
 
+addbibresource
+
+addbibresource
+
+addbibresource
+
+addbibresource
+
 Під час перемикання стилю слід враховувати два моменти:
-\begin{dashlist}[wide,beginpenalty=10000]
+\begin{dashlist}[wide]
     \item Очищення кешу збірки -- перед повторною компіляцією необхідно видалити старі допоміжні файли (\texttt{main.bbl}, \texttt{main.bcf}, \texttt{main.aux}) або виконати команду \texttt{latexmk -C}, інакше залишки попереднього стилю можуть спричинити помилку.
     \item Нумерація списку -- у файлі \texttt{bibliography.tex} перевизначено середовище бібліографії через \texttt{enumerate}, що відповідає вимогам ДСТУ~8302:2015; для класичного ненумерованого списку в стилі Chicago блок \texttt{\textbackslash defbibenvironment\{bibliography\}} варто закоментувати.
 \end{dashlist}

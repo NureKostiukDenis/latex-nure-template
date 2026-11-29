@@ -106,12 +106,15 @@
 % Абзацний відступ
 \setlength{\parindent}{5ex}
 \setlength{\parskip}{0pt}
+\clubpenalty=10000 
+\widowpenalty=10000
 % Інтервал — полуторний
 \linespread{1.3}
 
 % ПЕРЕЛІКИ (СПИСКИ)
 \RequirePackage{enumitem}
 \setlist[enumerate]{
+    wide,
     itemsep=0pt,
     parsep=0pt,
     topsep=0pt,
@@ -119,6 +122,7 @@
     before=\linespread{1.3}\selectfont
 }
 \setlist[itemize]{
+    wide,
     itemsep=0pt,
     parsep=0pt,
     topsep=0pt,
@@ -129,6 +133,7 @@
 
 \newlist{dashlist}{itemize}{3}
 \setlist[dashlist]{
+    wide,
     itemsep=0pt,
     parsep=0pt,
     topsep=0pt,
