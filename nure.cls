@@ -361,10 +361,11 @@ aboveskip=0pt
 \begin{minipage}[t]{0.5\textwidth}
     \hyphenpenalty=10000
     \pretolerance=10000
-    \ifthenelse
-        {\equal{\cmdCW@TitlePage@StudentSex}{male}}
-        {\noindent Виконав:}
-        {\noindent Виконала:}
+    \ifthenelse{\equal{\cmdCW@TitlePage@StudentSex}{male}}%
+            {\noindent Виконав:}%
+            {\ifthenelse{\equal{\cmdCW@TitlePage@StudentSex}{group}}%
+                {\noindent Виконали:}%
+                {\noindent Виконала:}}%
     \par\vspace{0.5ex}\noindent
     {ст.~гр.~}\cmdCW@TitlePage@StudentGroup
     \par\noindent
@@ -375,7 +376,7 @@ aboveskip=0pt
     \hyphenpenalty=10000
     \pretolerance=10000
     \ifthenelse
-        {\equal{\cmdCW@TitlePage@StudentSex}{male}}
+        {\equal{\cmdCW@TitlePage@SupervisorSex}{male}}
         {\noindent Перевірив:}
         {\noindent Перевірила:}
     \par\vspace{0.5ex}\noindent
