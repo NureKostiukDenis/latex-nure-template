@@ -9,47 +9,128 @@
 
 Текст кожного підрозділу повинен починатися з абзацного відступу розміром 5 символів (5ex). Згідно з вимогами стандарту, між заголовками однакового або суміжних рівнів витримується нормативний інтервал без додаткових порожніх рядків.
 
-\subsection{Варіанти масштабування зображень}
+\subsection{Керування шириною, висотою та збереженням пропорцій}
 \label{subsec:image-scaling}
 
-Всі рисунки мають бути вирівняні по центру сторінки та супроводжуватися підрисунковим підписом виду «Рисунок X.Y~--~Назва рисунка». Для вставки графіки рекомендується використовувати макрос \texttt{\textbackslash paddedimage}, який забезпечує нормативні відступи зверху та знизу.
+Усі рисунки вирівнюються по центру сторінки та супроводжуються підписом виду «Рисунок~X.Y~--~Назва рисунка». Для вставки графіки використовується макрос \texttt{\textbackslash paddedimage[опції]\{файл\}}, який додає нормативний вертикальний відступ і передає всі опції в \texttt{\textbackslash includegraphics}.
 
-Нижче продемонстровано великомасштабне зображення (масштаб 0.85), яке підходить для деталізованих блок-схем, діаграм класів або загальних планів архітектури.
+Основні параметри керування розмірами зображення:
+\begin{dashlist}[beginpenalty=10000]
+    \item \texttt{width=<значення>} -- задає ширину (наприклад, \texttt{0.75\textbackslash textwidth} або \texttt{10cm}); висота обчислюється автоматично зі збереженням пропорцій.
+    \item \texttt{height=<значення>} -- задає висоту (наприклад, \texttt{4cm} або \texttt{0.25\textbackslash textheight}); ширина підбирається пропорційно.
+    \item \texttt{scale=<коефіцієнт>} -- масштабує зображення відносно його початкового розміру (наприклад, \texttt{scale=0.5}).
+    \item \texttt{keepaspectratio} -- при одночасному вказанні \texttt{width} і \texttt{height} вписує зображення у задані межі \textbf{без спотворення пропорцій}. Без цієї опції картинка примусово розтягнеться або стиснеться точно до вказаних розмірів.
+\end{dashlist}
 
-\begin{figure}[H]
+На рис.~\ref{fig:arch-wide} продемонстровано масштабування лише за шириною (\texttt{width=0.75\textbackslash textwidth}), що зручно для широких блок-схем і діаграм.
+
+\begin{figure}[htbp]
     \centering
-    \paddedimage[width=0.85\textwidth]{cat-1-wide.png}
-    \caption{Загальна архітектура інформаційної взаємодії системи (великий масштаб)}
+    \paddedimage[width=0.75\textwidth]{cat-1-wide.png}
+    \caption{Широкий кіт: масштабування лише за шириною (\texttt{width=0.75\textbackslash textwidth})}
     \label{fig:arch-wide}
 \end{figure}
 
-Для компактних схем, графіків функцій чи окремих елементів інтерфейсу доцільно обирати середній масштаб (0.52), як показано на рис.~\ref{fig:component-medium}.
+Якщо потрібно гарантувати, що високий скріншот або квадратне зображення не займе занадто багато місця по вертикалі, задають одночасно \texttt{width}, \texttt{height} та \texttt{keepaspectratio} (рис.~\ref{fig:cat-keepaspect}). Зображення зменшиться так, щоб вписатися в обидва обмеження, не втрачаючи пропорцій.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \paddedimage[width=0.52\textwidth]{cat-2-square.jpg}
-    \caption{Структурна схема модуля обробки запитів (середній масштаб)}
-    \label{fig:component-medium}
+    \paddedimage[width=0.7\textwidth, height=0.22\textheight, keepaspectratio]{cat-2-square.jpg}
+    \caption{Кіт із обмеженням ширини й висоти та \texttt{keepaspectratio} (пропорції збережено)}
+    \label{fig:cat-keepaspect}
 \end{figure}
 
-У випадках, коли необхідно проілюструвати допоміжний графічний елемент, піктограму чи компактний стан системи, використовується малий масштаб (0.30).
+Для порівняння, на рис.~\ref{fig:cat-stretched} вказано одночасно \texttt{width} і \texttt{height} \textbf{без} \texttt{keepaspectratio} -- у результаті зображення примусово розтягується по горизонталі.
+
+\begin{figure}[htbp]
+    \centering
+    \paddedimage[width=0.65\textwidth, height=3cm]{cat-2-square.jpg}
+    \caption{Примусові \texttt{width=0.65\textbackslash textwidth, height=3cm} без \texttt{keepaspectratio} (спотворення пропорцій)}
+    \label{fig:cat-stretched}
+\end{figure}
+
+Для компактних іконок або невеликих ілюстрацій зручно задавати фіксовану висоту, наприклад \texttt{height=3.5cm} (рис.~\ref{fig:icon-small}).
 
 \begin{figure}[H]
     \centering
-    \paddedimage[width=0.30\textwidth]{cat-2-square.jpg}
-    \caption{Піктограма статусу обчислювального потоку (малий масштаб)}
+    \paddedimage[height=3.5cm]{cat-2-square.jpg}
+    \caption{Компактний кіт: масштабування лише за висотою (\texttt{height=3.5cm})}
     \label{fig:icon-small}
 \end{figure}
 
-\subsection{Способи посилання на графічні матеріали}
+\subsection{Розміщення декількох зображень в одному рисунку}
+\label{subsec:subfigures}
+
+Коли кілька зображень логічно пов'язані (наприклад, порівняння «до/після» або різні стани інтерфейсу), їх об'єднують в одному блоці \texttt{figure} за допомогою середовища \texttt{subfigure} із пакета \texttt{subcaption}:
+\begin{dashlist}[beginpenalty=10000]
+    \item Ширина кожного \texttt{subfigure} задається часткою від \texttt{\textbackslash linewidth}; сума ширин в одному рядку має бути меншою за \texttt{1.0\textbackslash linewidth} (наприклад, дві по \texttt{0.45\textbackslash linewidth} або три по \texttt{0.30\textbackslash linewidth}), інакше останній блок перенесеться нижче.
+    \item Опція вирівнювання \texttt{[b]} (bottom), \texttt{[t]} (top) або \texttt{[c]} (center) визначає, по якому краю вирівнювати підрисунки різної висоти.
+    \item Між блоками ставлять \texttt{\textbackslash hfill} (розносить підрисунки по краях рядка) або \texttt{\textbackslash hspace\{1em\}} (фіксований проміжок).
+    \item Щоб сформувати кілька рядків (сітку 2$\times$2), між рядами \texttt{subfigure} достатньо залишити порожній рядок або додати \texttt{\textbackslash par\textbackslash medskip}.
+\end{dashlist}
+
+На рис.~\ref{fig:2-cat-wide} наведено приклад розміщення двох зображень поруч: ліворуч -- широкий кіт (рис.~\ref{fig:2-cat-left}), праворуч -- квадратний кіт (рис.~\ref{fig:2-cat-right}), вирівняних по нижньому краю (\texttt{[b]}).
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.46\linewidth}
+        \centering
+        \includegraphics[width=\linewidth, height=4cm, keepaspectratio]{cat-1-wide.png}
+        \caption{Широкий кіт}
+        \label{fig:2-cat-left}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\linewidth}
+        \centering
+        \includegraphics[width=\linewidth, height=4cm, keepaspectratio]{cat-2-square.jpg}
+        \caption{Квадратний кіт}
+        \label{fig:2-cat-right}
+    \end{subfigure}
+    \caption{Два зображення в одному рядку з вирівнюванням по нижньому краю та \texttt{\textbackslash hfill}}
+    \label{fig:2-cat-wide}
+\end{figure}
+
+Аналогічно можна розмістити три зображення в один рядок (рис.~\ref{fig:3-cats-row}), задавши кожному ширину \texttt{0.30\textbackslash linewidth}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{cat-2-square.jpg}
+        \caption{Стан А}
+        \label{fig:cat-row-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{cat-2-square.jpg}
+        \caption{Стан Б}
+        \label{fig:cat-row-b}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{cat-2-square.jpg}
+        \caption{Стан В}
+        \label{fig:cat-row-c}
+    \end{subfigure}
+    \caption{Три зображення в одному рядку (по \texttt{0.30\textbackslash linewidth} кожне)}
+    \label{fig:3-cats-row}
+\end{figure}
+
+\subsection{Позиціонування на сторінці та способи посилання}
 \label{subsec:image-refs}
 
+Опція в квадратних дужках біля \texttt{\textbackslash begin\{figure\}[...]} керує розміщенням блоку на сторінці: \texttt{[htbp]} дозволяє LaTeX підібрати оптимальне місце без великих порожніх проміжків, тоді як \texttt{[H]} (із пакета \texttt{float}) фіксує рисунок суворо в точці оголошення в коді.
+
 У звітах згідно з ДСТУ допускається кілька варіантів посилань на ілюстрації в тексті:
-\begin{dashlist}[wide,beginpenalty=10000]
+\begin{dashlist}[beginpenalty=10000]
     \item Пряме посилання через команду \texttt{\textbackslash ref}: «як наведено на рис.~\ref{fig:arch-wide}».
-    \item Посилання на початку речення з великої літери (\texttt{\textbackslash Cref}): «\Cref{fig:arch-wide} демонструє ключові компоненти».
-    \item Посилання в дужках: «схема ініціалізації середовища (див. рис.~\ref{fig:icon-small})».
-    \item Посилання на діапазон рисунків (\texttt{\textbackslash crefrange}): «динаміка змін відображена на \crefrange{fig:arch-wide}{fig:icon-small}».
+    \item Автоматичне посилання через \texttt{cleveref}: «згідно з \cref{fig:cat-keepaspect}».
+    \item Посилання на початку речення з великої літери (\texttt{\textbackslash Cref}): «\Cref{fig:arch-wide} демонструє масштабування за шириною».
+    \item Посилання в дужках: «компактна ілюстрація (див. рис.~\ref{fig:icon-small})».
+    \item Посилання на конкретний підрисунок: «порівняйте рис.~\ref{fig:2-cat-left} та рис.~\ref{fig:2-cat-right}».
+    \item Посилання на діапазон рисунків (\texttt{\textbackslash crefrange}): «усі варіанти показано на \crefrange{fig:arch-wide}{fig:icon-small}».
 \end{dashlist}
 
 \section{Вставка та оформлення вихідного коду}
@@ -152,14 +233,6 @@ def quick_sort(arr: list) -> list:
 % Варіант 3: Chicago Notes & Bibliography -- посилання у виносках
 \usepackage[notes,backend=biber]{biblatex-chicago}
 \end{lstlisting}
-
-addbibresource
-
-addbibresource
-
-addbibresource
-
-addbibresource
 
 Під час перемикання стилю слід враховувати два моменти:
 \begin{dashlist}[wide]

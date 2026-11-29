@@ -33,6 +33,7 @@
 \RequirePackage{lipsum}
 \RequirePackage{caption}
 \RequirePackage{graphicx}
+\RequirePackage{subcaption}
 \RequirePackage{float}
 \RequirePackage{mathtools}
 \RequirePackage{cleveref}
@@ -64,6 +65,10 @@
 
 \counterwithin{figure}{chapter}
 \renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\newcommand{\crefrangeconjunction}{--}
+\newcommand{\crefpairconjunction}{ та~}
+\newcommand{\creflastconjunction}{ та~}
+\newcommand{\crefmiddleconjunction}{, }
 \crefname{figure}{рис.}{рис.}
 \Crefname{figure}{Рис.}{Рис.}
 
