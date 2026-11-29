@@ -141,11 +141,12 @@
 % Глибина нумерації
 \setcounter{secnumdepth}{3}
 % Глибина змісту
-\setcounter{tocdepth}{3}
+\setcounter{tocdepth}{2}
 % Керування заголовками
 \RequirePackage[raggedright]{titlesec}
 % Керування змістом
 \RequirePackage{titletoc}
+\contentsmargin[3.5em]{0pt}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -175,10 +176,10 @@
 
 \titlecontents{chapter}
     [0pt]
-    {}
+    {\filright}
     {\thecontentslabel\;}
     {}
-    {\dotfill\contentspage}
+    {\titlerule*[0.4pc]{.}~\thecontentspage}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     
@@ -194,11 +195,11 @@
     {12pt}
 
 \titlecontents{section}
-    [1em]
-    {}
-    {\thecontentslabel\;}
-    {}
-    {\dotfill\contentspage}
+    [0pt]
+    {\filright}
+    {\hspace*{0.75em}\thecontentslabel\;}
+    {\hspace*{0.75em}}
+    {\titlerule*[0.4pc]{.}~\thecontentspage}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -214,11 +215,11 @@
     {12pt}
 
 \titlecontents{subsection}
-    [1.75em]
-    {}
-    {\thecontentslabel\;}
-    {}
-    {\dotfill\contentspage}
+    [0pt]
+    {\filright}
+    {\hspace*{2.25em}\thecontentslabel\;}
+    {\hspace*{2.25em}}
+    {\titlerule*[0.4pc]{.}~\thecontentspage}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -234,11 +235,11 @@
     {12pt}
 
 \titlecontents{subsubsection}
-    [3.35em]
+    [0pt]
     {}
-    {\thecontentslabel\;}
-    {}
-    {\dotfill\contentspage}
+    {\hspace*{4.75em}\thecontentslabel\;}
+    {\hspace*{4.75em}}
+    {\titlerule*[0.4pc]{.}~\thecontentspage}
 
 
 \newif\if@nure@inheading
