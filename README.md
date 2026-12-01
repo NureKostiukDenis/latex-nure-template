@@ -43,7 +43,7 @@ iwr https://github.com/NureKostiukDenis/latex-nure-template/archive/refs/heads/t
 #### Через Git
 
 ```sh
-git clone -b template git@github.com:NureKostiukDenis/latex-nure-template.git my-report
+git clone -b template https://github.com/NureKostiukDenis/latex-nure-template.git my-report
 cd my-report
 ```
 
