@@ -1,32 +1,154 @@
 # Шаблон робіт ХНУРЕ в LaTeX (ДСТУ 3008:2015)
 
-Шаблон для оформлення звітів з лабораторних, практичних, курсових та кваліфікаційних робіт для студентів **ХНУРЕ** відповідно до стандартів **ДСТУ 3008:2015** (структура звіту) та **ДСТУ 8302:2015** (бібліографічні посилання).
+LaTeX-шаблон на базі **LuaLaTeX** для оформлення лабораторних, практичних, курсових та кваліфікаційних робіт студентів **ХНУРЕ** за стандартами **ДСТУ 3008:2015** і **ДСТУ 8302:2015**.
 
 ---
 
-## 📦 Встановлення залежностей
+## 🚀 Швидкий старт
 
-Шаблон оптимізований під компілятор **LuaLaTeX** з використанням шрифтів OpenType (`FreeSerif`).
+### Крок 1. Встановлення залежностей
 
-### ⚡ Автоматичне встановлення
-
-Для швидкого встановлення всіх залежностей скористайтеся скриптом [`instalation.sh`](instalation.sh), який автоматично визначає пакетний менеджер вашої ОС (`pacman`, `apt`, `dnf` або `winget` у Windows через Git Bash):
+#### 🐧 Linux / macOS
 
 ```sh
-sh install.sh
+curl -fsSL https://raw.githubusercontent.com/NureKostiukDenis/latex-nure-template/main/install.sh | sh
 ```
 
-Для повного видалення всіх встановлених залежностей скористайтеся скриптом [`remove.sh`](remove.sh):
+#### 🪟 Windows (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/NureKostiukDenis/latex-nure-template/main/install.ps1 | iex
+```
+
+> Потрібне ручне встановлення або видалення? Див. розділ [«Ручне встановлення та видалення залежностей»](#-ручне-встановлення-та-видалення-залежностей) внизу сторінки.
+
+---
+
+### Крок 2. Завантаження шаблону
+
+Замініть `my-report` на бажану назву папки проєкту.
+
+#### 🐧 Linux / macOS
 
 ```sh
-sh uninstall.sh
+curl -fsSL https://github.com/NureKostiukDenis/latex-nure-template/archive/refs/heads/template.tar.gz | tar -xz && mv latex-nure-template-template my-report
 ```
 
-Або оберіть ручну інструкцію для вашої операційної системи:
+#### 🪟 Windows (PowerShell)
+
+```powershell
+iwr https://github.com/NureKostiukDenis/latex-nure-template/archive/refs/heads/template.zip -OutFile template.zip; Expand-Archive template.zip -DestinationPath .; Rename-Item latex-nure-template-template my-report; Remove-Item template.zip
+```
+
+#### Через Git
+
+```sh
+git clone -b template git@github.com:NureKostiukDenis/latex-nure-template.git my-report
+cd my-report
+```
+
+---
+
+### Крок 3. Заповнення документа
+
+1. Відкрийте `title.tex` та заповніть метадані титульного аркуша:
+
+```latex
+\MakeTitlePage{
+    MinistryName={Міністерство освіти і науки України},
+    UniversityName={Харківський Національний Університет Радіоелектроніки},
+    FacultyName={Факультет комп'ютерних наук},
+    DepartmentName={Кафедра програмної інженерії},
+    SicityOfWork={Харків},
+    YearOfWork={2026},
+    %%
+    WorkTitle={Тема роботи},
+    WorkType={Звіт з практичної роботи №1},
+    Subject={з дисципліни "Назва дисципліни"},
+    StudentName={Прізвище Ім'я По батькові},
+    StudentSex={male},          % male — виконав, female — виконала
+    StudentGroup={ІПЗ-26-3},
+    StudentCourse={2},
+    StudentSpeciality={121 "Інженерія програмного забезпечення"},
+    %%
+    SupervisorDegree={викладач},
+    SupervisorDepartment={ПІ},
+    SupervisorSex={male},       % male — перевірив, female — перевірила
+    SupervisorName={Прізвище І. Б.}
+}
+```
+
+2. Заповніть розділи звіту:
+   - `introduction.tex` — вступ;
+   - `body.tex` — основна частина (містить готові приклади заголовків, зображень, коду, таблиць і посилань);
+   - `conclusion.tex` — висновки;
+   - `bibliography.bib` — список використаних джерел.
+
+---
+
+### Крок 4. Збірка PDF
+
+#### VS Code (рекомендовано)
+
+1. Встановіть розширення **LaTeX Workshop**.
+2. Відкрийте `main.tex`.
+3. Натисніть `Ctrl+Alt+B` (або просто збережіть файл) — згенерується `main.pdf`.
+
+#### Термінал (`latexmk`)
+
+```sh
+latexmk main.tex       # одноразова збірка
+latexmk -pvc main.tex  # автоперезбірка при змінах
+latexmk -c             # очищення тимчасових файлів
+```
+
+---
+
+## 📁 Структура проєкту
+
+| Файл / Папка                     | Призначення                                        |
+| :------------------------------- | :------------------------------------------------- |
+| `main.tex`                       | Головний файл документа (підключення розділів)     |
+| `nure.cls`                       | Клас оформлення за ДСТУ 3008:2015                  |
+| `title.tex`                      | Метадані та розмітка титульного аркуша             |
+| `introduction.tex`               | Вступ                                              |
+| `body.tex`                       | Основна частина з прикладами елементів             |
+| `conclusion.tex`                 | Висновки                                           |
+| `bibliography.tex`               | Виведення розділу «Перелік посилань»               |
+| `bibliography.bib`               | База джерел (BibLaTeX / Biber)                     |
+| `fonts/`                         | Шрифти `FreeSerif` (14pt)                          |
+| `imgs/`                          | Зображення (PNG, JPG, PDF)                         |
+| `.latexmkrc`                     | Конфігурація збірки для `latexmk`                  |
+| `.vscode/`                       | Налаштування рецептів для VS Code (LaTeX Workshop) |
+| [`install.sh`](install.sh)       | Скрипт встановлення залежностей (Linux)            |
+| [`uninstall.sh`](uninstall.sh)   | Скрипт видалення залежностей (Linux)               |
+| [`install.ps1`](install.ps1)     | Скрипт встановлення залежностей (Windows)          |
+| [`uninstall.ps1`](uninstall.ps1) | Скрипт видалення залежностей (Windows)             |
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Адаптація рушія LuaLaTeX та підтримка локальних векторних шрифтів FreeSerif (14pt).
+- [x] Автоматизація збірки через `.latexmkrc` та рецепти для VS Code (LaTeX Workshop).
+- [x] Базове форматування заголовків розділів і підрозділів за ДСТУ 3008:2015 (`titlesec`).
+- [x] Модуль генерації титульної сторінки з гнучкими метаданими (`title.tex`).
+- [x] Списки: налаштування маркованих (тире) та нумерованих списків за ДСТУ.
+- [x] Таблиці: багатосторінкові таблиці (`longtable` та `tabularray`), переноси й нумерація.
+- [x] Зміст: точки-заповнювачі, відступи в `titletoc` та перенесення довгих назв.
+- [x] Бібліографія: стилі ДСТУ 8302:2015 та Chicago.
+- [ ] Розширений початковий шаблон `body.tex`.
+- [ ] Тестування на Windows (MiKTeX / TeX Live).
+- [ ] Адаптація шаблону для курсових робіт.
+- [ ] Адаптація шаблону для дипломних робіт.
+
+---
+
+## 🔧 Ручне встановлення та видалення залежностей
 
 ### Linux
 
-#### 🔹 Arch Linux / Manjaro (`pacman`)
+#### Arch Linux / Manjaro (`pacman`)
 
 ```bash
 sudo pacman -S \
@@ -44,7 +166,7 @@ sudo pacman -S \
   biber
 ```
 
-#### 🔹 Debian / Ubuntu / Linux Mint (`apt`)
+#### Debian / Ubuntu / Linux Mint (`apt`)
 
 ```bash
 sudo apt update
@@ -60,7 +182,7 @@ sudo apt install -y \
   latexmk
 ```
 
-#### 🔹 Fedora (`dnf`)
+#### Fedora (`dnf`)
 
 ```bash
 sudo dnf install -y \
@@ -71,166 +193,33 @@ sudo dnf install -y \
   latexmk
 ```
 
-АБО
-
-```bash
-sudo dnf install -y \
-  texlive-luatex \
-  texlive-latex \
-  texlive-extsizes \
-  texlive-titlesec \
-  texlive-caption \
-  texlive-cleveref \
-  texlive-biblatex \
-  texlive-collection-langcyrillic \
-  texlive-collection-fontsrecommended \
-  biber \
-  latexmk
-```
-
 ### Windows
 
-Для роботи на Windows доступні два популярні дистрибутиви:
-
-**Варіант 1: MiKTeX (Найпростіший спосіб)**
-
-1. Завантажте інсталятор з офіційного сайту [miktex.org](https://miktex.org/download) або через консоль `winget`:
+#### MiKTeX (рекомендовано)
 
 ```powershell
 winget install MiKTeX.MiKTeX
+winget install StrawberryPerl.StrawberryPerl
 ```
 
-2. Під час інсталяції для налаштування _«Install missing packages on-the-fly»_ обов'язково оберіть **«Yes»** — тоді MiKTeX сам завантажить будь-який відсутній пакунок при першій компіляції.
-3. Для роботи `latexmk` у Windows також знадобиться інтерпретатор Perl:
+Під час першого запуску MiKTeX увімкніть опцію **«Always install missing packages on-the-fly»**.
 
-```powershell
-   winget install StrawberryPerl.StrawberryPerl
-```
-
-**Варіант 2: TeX Live для Windows**
-
-Встановіть офіційний дистрибутив TeX Live через [онлайн-інсталятор TUG](https://www.tug.org/texlive/windows.html) або через термінал:
+#### TeX Live
 
 ```powershell
 winget install TUG.TeXLive
-# або через Chocolatey:
-choco install texlive
 ```
 
----
+### Видалення залежностей
 
-## 🚀 Покроковий посібник з налаштування та запуску
+#### Linux / macOS
 
-### Крок 1. Клонування або завантаження шаблону
-
-```bash
-git clone -b template git@github.com:NureKostiukDenis/latex-nure-template.git my-report
-cd my-report
+```sh
+curl -fsSL https://raw.githubusercontent.com/NureKostiukDenis/latex-nure-template/main/uninstall.sh | sh
 ```
 
-### Крок 2. Заповнення титульного аркуша
+#### Windows (PowerShell)
 
-Відкрийте файл [`title.tex`](title.tex) та вкажіть свої дані:
-
-```latex
-\MakeTitlePage{
-    MinistryName={Міністерство освіти і науки України},
-    UniversityName={Харківський Національний Університет Радіоелектроніки},
-    FacultyName={Факультет комп'ютерних наук},
-    DepartmentName={Кафедра програмної інженерії},
-    SicityOfWork={Харків},
-    YearOfWork={2026},
-    %%
-    WorkTitle={Тема звіту або роботи},
-    WorkType={Звіт з практичної роботи №1},
-    Subject={з дисципліни "Назва дисципліни"},
-    StudentName={Прізвище Ім'я По батькові},
-    StudentSex={male},          % male — виконав, female — виконала
-    StudentGroup={ІПЗ-26-3},
-    StudentCourse={2},
-    StudentSpeciality={121 "Інженерія програмного забезпечення"},
-    %%
-    SupervisorDegree={викладач},
-    SupervisorDepartment={ПІ},
-    SupervisorSex={male},       % male — перевірив, female — перевірила
-    SupervisorName={Прізвище І. Б.}
-}
+```powershell
+irm https://raw.githubusercontent.com/NureKostiukDenis/latex-nure-template/main/uninstall.ps1 | iex
 ```
-
-### Крок 3. Наповнення документа
-
-Структура звіту розбита на окремі файли:
-
-- [`introduction.tex`](introduction.tex) — Вступ.
-- [`body.tex`](body.tex) — Основний зміст, розділи (`\chapter`), підрозділи (`\section`, `\subsection`), рисунки та таблиці.
-- [`conclusion.tex`](conclusion.tex) — Висновки за результатами роботи.
-- [`bibliography.bib`](bibliography.bib) — База джерел у форматі BibTeX.
-
-### Крок 4. Збірка документа
-
-#### Варіант А: Через VS Code (Рекомендовано)
-
-У проєкті вже створено конфігурацію [`.vscode/settings.json`](.vscode/settings.json) для розширення **LaTeX Workshop**:
-
-1. Встановіть розширення **LaTeX Workshop** у VS Code.
-2. Відкрийте файл [`main.tex`](main.tex).
-3. Натисніть **`Ctrl+Alt+B`** (або збережіть файл). Розширення автоматично виконає ланцюжок `lualatex` + `bibtex` і згенерує `main.pdf`.
-
-#### Варіант Б: Через термінал (`latexmk`)
-
-Завдяки налаштованому файлу [`.latexmkrc`](.latexmkrc), збірка запускається однією командою:
-
-```bash
-latexmk main.tex
-```
-
-Для режиму безперервного оновлення при зміні файлів:
-
-```bash
-latexmk -pvc main.tex
-```
-
-Очищення тимчасових допоміжних файлів:
-
-```bash
-latexmk -c
-```
-
----
-
-## 📁 Структура проєкту
-
-| Файл / Папка                           | Призначення                                           |
-| :------------------------------------- | :---------------------------------------------------- |
-| [`main.tex`](main.tex)                 | Головний вхідний файл (керує підключенням розділів)   |
-| [`nure.cls`](nure.cls)                 | Клас документа з правилами форматування ДСТУ          |
-| [`title.tex`](title.tex)               | Метадані та розмітка титульної сторінки               |
-| [`introduction.tex`](introduction.tex) | Розділ «Вступ»                                        |
-| [`body.tex`](body.tex)                 | Основна частина (розділи, підрозділи, графіки)        |
-| [`conclusion.tex`](conclusion.tex)     | Розділ «Висновки»                                     |
-| [`bibliography.tex`](bibliography.tex) | Виведення розділу «Перелік посилань»                  |
-| [`bibliography.bib`](bibliography.bib) | Джерела у форматі BibTeX                              |
-| `fonts/`                               | Шрифти OpenType FreeSerif (14pt Times-сумісний шрифт) |
-| `imgs/`                                | Папка для графічних матеріалів (PNG, JPG, PDF)        |
-| [`.latexmkrc`](.latexmkrc)             | Конфігурація збірки для `latexmk`                     |
-| [`.vscode/`](.vscode/)                 | Налаштування рецептів складання для VS Code           |
-| [`install.sh`](install.sh)             | Скрипт автоматичного встановлення залежностей         |
-| [`uninstall.sh`](uninstall.sh)         | Скрипт автоматичного видалення залежностей            |
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Розширений початковий шаблон: Додати до наявного шаблону `body.tex` більш детальний опис використання функцій LaTeX та спецефічних для ДСТУ особливостей.
-- [x] Адаптація рушія LuaLaTeX та підтримка локальних векторних шрифтів FreeSerif (14pt).
-- [x] Автоматизація збірки через `.latexmkrc` та рецепти для VS Code (LaTeX Workshop).
-- [ ] Тестування на Windows: Повна перевірка збірки через MiKTeX та TeX Live у середовищі Windows.
-- [x] Базове форматування заголовків розділів і підрозділів за ДСТУ 3008:2015 (`titlesec`).
-- [x] Модуль генерації титульної сторінки з гнучкими метаданими (`title.tex`).
-- [x] Списки: Налаштування маркованих (тире) та нумерованих списків відповідно до вимог ДСТУ щодо відступів та пунктуації.
-- [x] Таблиці: Покращення підтримки багатосторінкових таблиць (`longtable`), переносів та нумерації за стандартом.
-- [x] Зміст: Точне доведення точок-заповнювачів (`\dotfill`), шрифтів і відступів у `titletoc`, обтікання номеру розділу текстом.
-- [x] Бібліографія (BibTeX / BibLaTeX): Стиль оформлення джерел за ДСТУ 8302:2015.
-- [x] Бібліографія (BibTeX / BibLaTeX): Стиль оформлення джерел за Chicago-Style.
-- [ ] Адаптація шаблону для курсових робіт.
-- [ ] Адаптація шаблону для дипломних робіт.
